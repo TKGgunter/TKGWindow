@@ -1,0 +1,29 @@
+[package]
+name = "tkgwindow"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rand = "0.8.0"
+rand_distr = "*"
+num-traits = "*"
+stb_resize-sys = { path = "stb_resize-sys" }
+stb_tt-sys = { path = "stb_tt-sys/" }
+stb_image-sys = { path = "stb_image-sys/" }
+
+
+
+[target.'cfg(target_os="linux")'.dependencies]
+x11 = {version="2.18.2", features=["xlib"]}
+# ffmpeg-dev = "*"
+
+
+[target.'cfg(target_os="macos")'.dependencies]
+cocoa = "0.19.1"
+objc = "0.2.3"
+
+# [target.'cfg(windows)'.dependencies.winapi]
+# path = "winapi-0.3.8"
+# version = "0.3.8"
+# features = ["winuser", "xinput", "windef", "wingdi", "winnt", "libloaderapi", "memoryapi", "processenv", "d3d9",
+#             "mmdeviceapi", "combaseapi", "audioclient", "dsound", "impl-default", "errhandlingapi", "hidpi", "winerror"] 
